@@ -6,21 +6,13 @@ function OpenAccount() {
       <div className="row justify-content-center">
         <div className="col-12 col-md-8 text-center">
 
-          {/* Illustration */}
-          <img
-            src="media/images/homeHero.png"
-            alt="Open Zerodha account illustration"
-            className="img-fluid mb-4"
-            style={{ maxWidth: "60%" }}
-          />
-
           {/* Title */}
-          <h1 className="display-5 fw-bold mb-3">
+          <h1 className="display-5 fs-2 fw-bold mb-3">
             Open a Zerodha account
           </h1>
 
           {/* Subtitle */}
-          <p className="lead mb-4 text-muted">
+          <p className="lead fs-5 mb-4 text-muted">
             Modern platforms and apps, ₹0 investments, and flat ₹20 intraday and F&O trades.
           </p>
 

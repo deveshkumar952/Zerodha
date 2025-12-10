@@ -12,9 +12,9 @@ return (
         />
 
 
-        <h1 className="display-5 fw-bold">Invest in everything</h1>
+        <h1 className="display-5 fs-2 fw-bold">Invest in everything</h1>
 
-        <p className="lead mb-4">
+        <p className="lead mb-4 fs-5 ">
             Online platform to invest in stocks, derivatives, mutual funds,
             ETFs, bonds, and more.
         </p>
