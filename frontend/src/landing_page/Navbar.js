@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function Navbar() {
   return (
@@ -6,14 +7,14 @@ function Navbar() {
       <div className="container p-2">
         
         {/* Brand / logo */}
-        <a className="navbar-brand d-flex align-items-center" href="#">
+        <Link className="navbar-brand d-flex align-items-center" to="/">
           <img
             src="media/images/logo.svg"
             alt="Zerodha logo"
             className="img-fluid"
             style={{ maxWidth: 140 }}
           />
-        </a>
+        </Link>
 
         {/* Toggler */}
         <button
@@ -35,23 +36,23 @@ function Navbar() {
           <ul className="navbar-nav ms-auto mb-2 mb-md-0 align-items-center">
 
             <li className="nav-item">
-              <a className="nav-link" href="#">Signup</a>
+              <Link className="nav-link" to="/signup">Signup</Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#">About</a>
+              <Link className="nav-link" to="/about">About</Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#">Product</a>
+              <Link className="nav-link" to="/product">Product</Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#">Pricing</a>
+              <Link className="nav-link" to="/pricing">Pricing</Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#">Support</a>
+              <Link className="nav-link" to="support">Support</Link>
             </li>
 
           </ul>

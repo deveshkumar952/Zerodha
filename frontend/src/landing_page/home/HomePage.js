@@ -4,21 +4,17 @@ import Awards from './Awards';
 import Stats from './Stats';
 import Pricing from './Pricing';
 import Education from './Eduction';
-import OpenAccount from '../../OpenAccount';
-import Navbar from '../../Navbar';
-import Footer from '../../Footer';
+import OpenAccount from '../OpenAccount';
 
 function HomePage() {
     return ( 
         <>
-            <Navbar></Navbar>
             <Hero></Hero>
             <Awards></Awards>
             <Stats></Stats>
             <Pricing></Pricing>
             <Education></Education>
             <OpenAccount></OpenAccount>
-            <Footer></Footer>
         </>
      );
 }
