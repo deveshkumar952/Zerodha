@@ -1,5 +1,5 @@
 import React from "react";
-
+import {Link} from "react-router-dom"
 function Education() {
 return (
     <div className="container py-5">
@@ -24,32 +24,32 @@ return (
         </p>
 
         <p className="mb-4">
-            <a
-            href="#"
+            <Link
+            to="/"
             className="btn btn-outline-primary btn-sm me-2"
             style={{ textDecoration: "none" }}
             aria-label="Open Varsity"
             >
             Varsity{" "}
             <i className="fa fa-long-arrow-right ms-2" aria-hidden="true" />
-            </a>
+            </Link>
         </p>
 
         <p className="mb-1 text-muted">
-            TradingQ&A — the most active trading and investment community in
+            TradingQ&Link — the most active trading and investment community in
             India for all your market-related queries.
         </p>
 
         <div className="mt-4">
-            <a
-            href="#"
+            <Link
+            to="/"
             className="btn btn-link btn-sm"
             style={{ textDecoration: "none" }}
-            aria-label="Open Trading Q and A"
+            aria-label="Open Trading Q and Link"
             >
-            TradingQ&A{" "}
+            TradingQ&Link{" "}
             <i className="fa fa-long-arrow-right ms-1" aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
