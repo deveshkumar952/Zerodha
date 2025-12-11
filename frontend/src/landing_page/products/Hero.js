@@ -1,21 +1,25 @@
-import React from 'react';
+import React from "react";
 
-function Hero() {
-    return ( 
-        <div className='container py-5'>
-            <div className='text-center mt-5 p-3'>
-            <h1 className='fw-bold'>Zerodha Products</h1>
-            <h3 className='text-muted mb-3 fs-4'>Sleek, modern, and intuitive trading platforms</h3>
-            <p className='mt-3'>
-                Check out our{" "}
-                <a href="/" className="ms-1">
-                    investment offerings  
-                    <i className="fa fa-long-arrow-right ms-1" aria-hidden="true"></i>
-                </a>
-            </p>
-            </div>
-        </div>
-    );
+export default function Hero() {
+  return (
+    <section className="container py-5 border-bottom mb-5">
+      <div className="text-center py-5">
+        <h1 className="fw-bold mb-2">Zerodha Products</h1>
+        <h2 className="h5 text-muted mb-3">Sleek, modern, and intuitive trading platforms</h2>
+
+        <p className="mt-3 mb-0">
+          Check out our{" "}
+          <a
+            href="/"
+            className="text-decoration-none fw-semibold"
+            title="View investment offerings"
+            aria-label="View investment offerings"
+          >
+            investment offerings
+            <i className="fa fa-long-arrow-right ms-2" aria-hidden="true" />
+          </a>
+        </p>
+      </div>
+    </section>
+  );
 }
-
-export default Hero;
