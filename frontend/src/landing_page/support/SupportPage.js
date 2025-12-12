@@ -1,6 +1,6 @@
 import React from 'react'
-import Hero from './support/Hero'
-import CreateTicket from './support/CreateTicket'
+import Hero from './Hero'
+import CreateTicket from './CreateTicket'
 
 function SupportPage() {
     return ( 
