@@ -1,26 +1,28 @@
 import React from "react";
-
 import Menu from "./Menu";
 
-const TopBar = () => {
-  return (
-    <div className="topbar-container">
-      <div className="indices-container">
-        <div className="nifty">
-          <p className="index">NIFTY 50</p>
-          <p className="index-points">{100.2} </p>
-          <p className="percent"> </p>
+function TopBar () {
+return (
+    
+    <div className="container-fluid d-flex align-items-center shadow-sm" style={{height:"10vh",zIndex:9}}>
+        <div className="d-flex align-items-center justify-content-around border-end px-3 w-25">
+            <div className="d-flex align-items-center gap-2">
+                <p className="mb-0 small fw-medium text-muted">NIFITY 50</p>
+                <p className="mb-0 small fw-medium text-danger">100.2</p>
+                <p className="mb-0 small text-secondary"></p>
+            </div>
+            <div className="d-flex align-items-center gap-2">
+                <p className="mb-0 small fw-medium text-muted">SENSEX</p>
+                <p className="mb-0 small fw-medium text-danger">100.2</p>
+                <p className="mb-0 small text-secondary"></p>
+            </div>
         </div>
-        <div className="sensex">
-          <p className="index">SENSEX</p>
-          <p className="index-points">{100.2}</p>
-          <p className="percent"></p>
+        <div className="flex-grow-1">
+            <Menu/>
         </div>
-      </div>
-
-      <Menu />
     </div>
-  );
+    
+);
 };
 
 export default TopBar;

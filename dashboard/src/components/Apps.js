@@ -1,7 +1,12 @@
 import React from "react";
 
-const Apps = () => {
-  return <h1>Apps</h1>;
-};
+
+function Apps() {
+    return ( 
+        <div>
+            <h1>Apps</h1>
+        </div>
+    );
+}
 
 export default Apps;

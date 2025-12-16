@@ -1,28 +1,24 @@
 import React, { useState } from "react";
-
 import { Link } from "react-router-dom";
 
-const Menu = () => {
+function Menu() {
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
 
   const handleMenuClick = (index) => {
     setSelectedMenu(index);
   };
-
   const handleProfileClick = (index) => {
     setIsProfileDropdownOpen(!isProfileDropdownOpen);
   };
-
-  const menuClass = "menu";
-  const activeMenuClass = "menu selected";
-
+  const menuClass = "mb-0 small fw-normal text-secondary";
+  const activeMenuClass = "mb-0 small fw-normal text-warning";
   return (
-    <div className="menu-container">
-      <img src="logo.png" style={{ width: "50px" }} />
-      <div className="menus">
-        <ul>
-          <li>
+    <div className="d-flex align-items-center justify-content-between px-3">
+      <img src="logo.png" alt="logo" style={{ width: "50px" }} />
+      <div className="d-flex align-items-center gap-4">
+        <ul className="d-flex align-items-center list-unstyled mb-0">
+          <li className="me-4">
             <Link
               style={{ textDecoration: "none" }}
               to="/"
@@ -33,7 +29,7 @@ const Menu = () => {
               </p>
             </Link>
           </li>
-          <li>
+          <li className="me-4">
             <Link
               style={{ textDecoration: "none" }}
               to="/orders"
@@ -44,7 +40,7 @@ const Menu = () => {
               </p>
             </Link>
           </li>
-          <li>
+          <li className="me-4">
             <Link
               style={{ textDecoration: "none" }}
               to="/holdings"
@@ -55,7 +51,7 @@ const Menu = () => {
               </p>
             </Link>
           </li>
-          <li>
+          <li className="me-4">
             <Link
               style={{ textDecoration: "none" }}
               to="/positions"
@@ -66,10 +62,10 @@ const Menu = () => {
               </p>
             </Link>
           </li>
-          <li>
+          <li className="me-4">
             <Link
               style={{ textDecoration: "none" }}
-              to="funds"
+              to="/funds"
               onClick={() => handleMenuClick(4)}
             >
               <p className={selectedMenu === 4 ? activeMenuClass : menuClass}>
@@ -77,26 +73,41 @@ const Menu = () => {
               </p>
             </Link>
           </li>
-          <li>
+          <li className="me-4">
             <Link
               style={{ textDecoration: "none" }}
               to="/apps"
-              onClick={() => handleMenuClick(6)}
+              onClick={() => handleMenuClick(5)}
             >
-              <p className={selectedMenu === 6 ? activeMenuClass : menuClass}>
+              <p className={selectedMenu === 5 ? activeMenuClass : menuClass}>
                 Apps
               </p>
             </Link>
           </li>
         </ul>
-        <hr />
-        <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar">ZU</div>
-          <p className="username">USERID</p>
+        <div className="vr" style={{ height: "30px" }}></div>
+        <div
+          className="d-flex align-items-center ms-3"
+          role="button"
+          onClick={handleProfileClick}
+        >
+          <div
+            className="rounded-circle d-flex align-items-center justify-content-center me-2"
+            style={{
+              width: "30px",
+              height: "30px",
+              fontSize: "0.7rem",
+              color: "rgb(221, 139, 221)",
+              backgroundColor: "rgb(252, 229, 252)",
+            }}
+          >
+            ZU
+          </div>
+          <p className="mb-0 small fw-light text-secondary">USERID</p>
         </div>
       </div>
     </div>
   );
-};
+}
 
 export default Menu;
