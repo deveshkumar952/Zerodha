@@ -1,4 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
+
+import { Tooltip, Grow } from "@mui/material";
+
+import {
+  BarChartOutlined,
+  KeyboardArrowDown,
+  KeyboardArrowUp,
+  MoreHoriz,
+} from "@mui/icons-material";
+
+import { watchlist } from "../data/data";
 
 const WatchList = () => {
   return (
@@ -14,25 +25,91 @@ const WatchList = () => {
           className="form-control border-0 rounded-0"
           style={{
             borderBottom: "0.4px solid rgb(235, 234, 234)",
-            color: "rgba(16, 15, 15, 1)",
             padding: "15px 20px",
             fontSize: "0.9rem",
           }}
         />
 
-        <span
-          className="position-absolute end-0 me-3 small text-secondary"
-        >
-          9 / 50
+        <span className="position-absolute end-0 me-3 small text-secondary">
+          {watchlist.length} / 50
         </span>
       </div>
 
-      {/* List */}
-      <ul className="list-unstyled pb-5 mb-0">
-        {/* list items go here */}
+      {/* Watchlist */}
+      <ul className="list-unstyled mb-0 pb-5">
+        {watchlist.map((stock, index) => (
+          <WatchListItem stock={stock} key={index} />
+        ))}
       </ul>
     </div>
   );
 };
 
 export default WatchList;
+
+/* ---------------- WatchList Item ---------------- */
+
+const WatchListItem = ({ stock }) => {
+  const [showWatchlistActions, setShowWatchlistActions] = useState(false);
+
+  return (
+    <li
+      className="px-3 py-2 border-bottom"
+      onMouseEnter={() => setShowWatchlistActions(true)}
+      onMouseLeave={() => setShowWatchlistActions(false)}
+    >
+      <div className="d-flex justify-content-between align-items-center">
+        <p className={`mb-0 fw-medium ${stock.isDown ? "text-danger" : "text-success"}`}>
+          {stock.name}
+        </p>
+
+        <div className="d-flex align-items-center gap-2">
+          <span className="small">{stock.percent}</span>
+
+          {stock.isDown ? (
+            <KeyboardArrowDown className="text-danger" />
+          ) : (
+            <KeyboardArrowUp className="text-success" />
+          )}
+
+          <span className="fw-medium">{stock.price}</span>
+        </div>
+      </div>
+
+      {showWatchlistActions && <WatchListActions />}
+    </li>
+  );
+};
+
+/* ---------------- WatchList Actions ---------------- */
+
+const WatchListActions = () => {
+  return (
+    <div className="mt-2 d-flex gap-2">
+      <Tooltip title="Buy (B)" placement="top" arrow TransitionComponent={Grow}>
+        <button className="btn btn-sm btn-success">Buy</button>
+      </Tooltip>
+
+      <Tooltip title="Sell (S)" placement="top" arrow TransitionComponent={Grow}>
+        <button className="btn btn-sm btn-danger">Sell</button>
+      </Tooltip>
+
+      <Tooltip
+        title="Analytics (A)"
+        placement="top"
+        arrow
+        TransitionComponent={Grow}
+      >
+        <button className="btn btn-sm btn-light">
+          <BarChartOutlined fontSize="small" />
+        </button>
+      </Tooltip>
+
+      <Tooltip title="More" placement="top" arrow TransitionComponent={Grow}>
+        <button className="btn btn-sm btn-light">
+          <MoreHoriz fontSize="small" />
+        </button>
+      </Tooltip>
+    </div>
+  );
+};

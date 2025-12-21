@@ -113,3 +113,26 @@ code {
 .item:hover {
   cursor: pointer;
 }
+
+.data .first .profit {
+  color: rgb(72, 194, 55);
+}
+.order-table td.profit {
+  color: rgb(72, 194, 55);
+}
+.order-table td.loss {
+  color: rgb(250, 118, 78);
+}
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 300;
+  font-size: 0.8rem;
+  position: relative;
+}
+.item:hover {
+  cursor: pointer;
+}
+
+
