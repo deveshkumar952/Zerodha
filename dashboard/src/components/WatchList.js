@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
+
+import GeneralContext from "./GeneralContext";
 
 import { Tooltip, Grow } from "@mui/material";
 
@@ -59,7 +61,11 @@ const WatchListItem = ({ stock }) => {
       onMouseLeave={() => setShowWatchlistActions(false)}
     >
       <div className="d-flex justify-content-between align-items-center">
-        <p className={`mb-0 fw-medium ${stock.isDown ? "text-danger" : "text-success"}`}>
+        <p
+          className={`mb-0 fw-medium ${
+            stock.isDown ? "text-danger" : "text-success"
+          }`}
+        >
           {stock.name}
         </p>
 
@@ -76,21 +82,37 @@ const WatchListItem = ({ stock }) => {
         </div>
       </div>
 
-      {showWatchlistActions && <WatchListActions />}
+      {showWatchlistActions && <WatchListActions uid={stock.name} />}
     </li>
   );
 };
 
 /* ---------------- WatchList Actions ---------------- */
 
-const WatchListActions = () => {
+const WatchListActions = ({ uid }) => {
+  const generalContext = useContext(GeneralContext);
+
+  const handleBuyClick = () => {
+    generalContext.openBuyWindow(uid);
+  };
   return (
     <div className="mt-2 d-flex gap-2">
-      <Tooltip title="Buy (B)" placement="top" arrow TransitionComponent={Grow}>
+      <Tooltip
+        title="Buy (B)"
+        placement="top"
+        arrow
+        TransitionComponent={Grow}
+        onClick={handleBuyClick}
+      >
         <button className="btn btn-sm btn-success">Buy</button>
       </Tooltip>
 
-      <Tooltip title="Sell (S)" placement="top" arrow TransitionComponent={Grow}>
+      <Tooltip
+        title="Sell (S)"
+        placement="top"
+        arrow
+        TransitionComponent={Grow}
+      >
         <button className="btn btn-sm btn-danger">Sell</button>
       </Tooltip>
 
